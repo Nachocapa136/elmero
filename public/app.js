@@ -12,5 +12,7 @@ $('#items').innerHTML=cart.map((i,k)=>`<p>${i.q} × ${e(i.n)} $${i.q*i.pr} <butt
 document.onclick=ev=>{const {a,m}=ev.target.dataset;if(a){const o=opts[a],x=cart.find(i=>i.n===o.n);x?x.q++:cart.push({...o,q:1});draw()}if(m){--cart[m].q||cart.splice(m,1);draw()}};
 $('#bar').onclick=()=>$('dialog').showModal();
 $('#send').onclick=()=>{if(!cart.length)return;if(!M.wa)return alert('Falta cargar el WhatsApp en el panel');if(!$('#nom').value)return alert('Escribí tu nombre');
-const t=`Hola ${M.name}! Quiero pedir:\n`+cart.map(i=>`• ${i.q} x ${i.n} $${i.q*i.pr}${i.d?'\n  ('+i.d+')':''}`).join('\n')+`\nTotal: $${total()}\nNombre: ${$('#nom').value}\nEntrega: ${$('#dir').value||'Retiro'}\n${$('#nota').value}`;
+const v={pedido:cart.map(i=>`• ${i.q} x ${i.n} $${i.q*i.pr}${i.d?'\n  ('+i.d+')':''}`).join('\n'),total:'$'+total(),nombre:$('#nom').value,entrega:$('#dir').value||'Retiro',aclaraciones:$('#nota').value};
+let m=M.msg||'Hola El Mero! Quiero pedir:\n{pedido}\nTotal: {total}\nNombre: {nombre}\nEntrega: {entrega}\n{aclaraciones}';if(!m.includes('{pedido}'))m+='\n{pedido}\nTotal: {total}\nNombre: {nombre}\nEntrega: {entrega}\n{aclaraciones}';
+const t=m.replace(/\{(\w+)\}/g,(x,k)=>v[k]??x);
 location.href=`https://wa.me/${M.wa.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`};
