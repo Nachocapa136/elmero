@@ -1,3 +1,3 @@
 {"name":"elmero","main":"src/worker.js","compatibility_date":"2026-12-01",
  "assets":{"directory":"./public","binding":"ASSETS"},
- "kv_namespaces":[{"binding":"DATA","id":"a4621f06-ddcb-4a37-979b-a759c374ba79"}]}
+ "kv_namespaces":[{"binding":"DATA","id":"ef99944213274a5e8260002cafe68c6f"}]}
