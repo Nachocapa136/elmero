@@ -17,9 +17,9 @@ document.onclick=ev=>{const {a,m}=ev.target.dataset;if(a){const o=opts[a],x=cart
 document.onchange=ev=>{if(ev.target.matches('.ent input[type=radio]')){tipo=ev.target.value;draw()}};
 document.oninput=ev=>{if(ev.target.matches('.dir')){dir=ev.target.value;entrega()}};
 $('#bar').onclick=()=>$('dialog').showModal();
-$('#send').onclick=()=>{if(!cart.length)return;if(!M.wa)return alert('Falta cargar el WhatsApp en el panel');if(!$('#nom').value)return alert('Escribí tu nombre');
-if(!tipo)return alert('Elegí delivery o retirar en el local');
-const v={pedido:cart.map(i=>`• ${i.q} x ${i.n} $${i.q*i.pr}${i.d?'\n  ('+i.d+')':''}`).join('\n')+(envio()?'\n• Delivery $'+envio():''),total:'$'+(total()+envio()),nombre:$('#nom').value,entrega:tipo==='delivery'?['Delivery',dir.trim()].filter(Boolean).join(' a '):'Retiro en el local',aclaraciones:$('#nota').value};
+$('#send').onclick=()=>{if(!cart.length)return;if(!M.wa)return alert('Falta cargar el WhatsApp en el panel');if(!tipo)return alert('Elegí delivery o retirar en el local');
+const v={pedido:cart.map(i=>`• ${i.q} x ${i.n} $${i.q*i.pr}${i.d?'\n  ('+i.d+')':''}`).join('\n')+(envio()?'\n• Delivery $'+envio():''),total:'$'+(total()+envio()),nombre:$('#nom').value.trim(),entrega:tipo==='delivery'?['Delivery',dir.trim()].filter(Boolean).join(' a '):'Retiro en el local',aclaraciones:$('#nota').value};
 let m=M.msg||'Hola El Mero! Quiero pedir:\n{pedido}\nTotal: {total}\nNombre: {nombre}\nEntrega: {entrega}\n{aclaraciones}';if(!m.includes('{pedido}'))m+='\n{pedido}\nTotal: {total}\nNombre: {nombre}\nEntrega: {entrega}\n{aclaraciones}';
+if(!v.nombre)m=m.replace(/^[^{}\n]*\{nombre\}[^{}\n]*(\n|$)/gm,'');
 const t=m.replace(/\{(\w+)\}/g,(x,k)=>v[k]??x);
 location.href=`https://wa.me/${M.wa.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`};
