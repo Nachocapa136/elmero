@@ -1,0 +1,12 @@
+@import url(https://fonts.googleapis.com/css2?family=Rye&family=Barlow+Condensed:wght@500;700&display=swap);
+*{box-sizing:border-box}body{margin:0;background:#f3e3cd;color:#1b120d;font:500 18px 'Barlow Condensed',sans-serif}
+header{background:#000;text-align:center;border-bottom:8px solid #e2580f}header img{width:min(360px,80%)}header p{color:#fff;margin:0;padding:0 12px 14px}
+nav{position:sticky;top:0;z-index:2;background:#e2580f;display:flex;gap:8px;overflow:auto;padding:10px}nav a{color:#fff;text-decoration:none;white-space:nowrap;border:2px solid #fff;padding:4px 14px;border-radius:20px}
+main{max-width:1000px;margin:auto;padding:12px 12px 90px}section{scroll-margin-top:60px}
+h2{font:36px Rye,serif;color:#b8430a;margin:28px 0 4px;text-align:center}.sub,.x{text-align:center;margin:0 0 12px}
+.ban{display:block;max-width:100%;width:380px;margin:0 auto 14px;border-radius:190px 190px 8px 8px;border:4px solid #e2580f}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+article{background:#fffaf2;border:2px dashed #b8430a;border-radius:10px;padding:12px;display:flex;flex-direction:column}article img{width:100%;border-radius:6px}h3{margin:4px 0;font:22px Rye,serif}article p{margin:0 0 8px;flex:1}
+button,input,textarea,select{font:inherit;padding:8px;border-radius:6px;border:1px solid #a88}button{background:#1b120d;color:#fff;cursor:pointer;margin:3px 3px 0 0}
+input,textarea{width:100%;margin:3px 0}dialog{width:min(520px,94%);background:#fffaf2;border:4px solid #e2580f;border-radius:12px}
+#bar{position:fixed;bottom:12px;left:12px;right:12px;background:#1f9d4d;font-size:22px}
